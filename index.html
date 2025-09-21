@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRUD Sederhana - Manajemen Data Mahasiswa</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <h1>CRUD Sederhana - Manajemen Data Mahasiswa</h1>
+
+        <div class="content-wrapper">
+            <div class="card form-card">
+                <h2>Input Data Mahasiswa</h2>
+                <form id="student-form">
+                    <div class="form-group">
+                        <label for="nama">Nama</label>
+                        <input type="text" id="nama" name="nama" required pattern="[A-Za-z\s]+" title="Nama hanya boleh berisi huruf dan spasi.">
+                    </div>
+                    <div class="form-group">
+                        <label for="nim">NIM</label>
+                        <input type="text" id="nim" name="nim" required pattern="[A-Z]\d{9}" title="NIM harus diawali 1 huruf kapital diikuti 9 angka.">
+                    </div>
+                    <div class="form-group">
+                        <label for="skripsi">Judul Skripsi</label>
+                        <input type="text" id="skripsi" name="skripsi" required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="submit-btn">Submit</button>
+                        <button type="button" class="reset-btn" id="reset-form">Reset</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="card file-upload-card">
+                <h2>Unggah Data (Excel/CSV)</h2>
+                <div class="upload-area" id="upload-area">
+                    <img src="https://example.com/file-icon.png" alt="File Icon"> <p>Seret atau Pilih Berkas untuk Diunggah</p>
+                    <input type="file" id="file-upload" accept=".csv, .xlsx, .xls" hidden>
+                    <button type="button" class="upload-btn" id="trigger-upload">Pilih File</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="data-section">
+            <div class="filter-controls">
+                <div class="search-group">
+                    <input type="text" id="search-input" placeholder="Cari...">
+                    <button class="search-btn" id="search-btn">
+                        <span class="search-icon">🔍</span>
+                    </button>
+                </div>
+                <select id="search-by" class="search-by-select">
+                    <option value="nama">Nama</option>
+                    <option value="nim">NIM</option>
+                    <option value="skripsi">Judul Skripsi</option>
+                </select>
+                <button class="download-btn" id="download-pdf-btn">Unduh PDF</button>
+            </div>
+            
+            <div class="table-container">
+                <table id="student-table">
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th data-sort="nama">Nama <span class="sort-icon">⇅</span></th>
+                            <th data-sort="nim">NIM <span class="sort-icon">⇅</span></th>
+                            <th data-sort="skripsi">Judul Skripsi <span class="sort-icon">⇅</span></th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="student-list">
+                        </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</body>
+</html>
